@@ -10,6 +10,7 @@ REST API built with Fastify, TypeScript, Zod validation, and OpenAPI docs via Sc
 - **Validation**: Zod + `fastify-type-provider-zod`
 - **Docs**: `@fastify/swagger` + `@scalar/fastify-api-reference` at `/docs`
 - **CORS**: `@fastify/cors`
+- **Env**: `dotenv` — loaded via `dotenv/config`
 - **Linter/Formatter**: Biome 2
 
 ## Project Structure
@@ -97,8 +98,33 @@ app.register(usersRoutes, { prefix: '/api' })
 
 - **Driver**: Knex 3 + SQLite3
 - **Config**: `src/database/knex.ts` — exports the `db` instance
-- **File**: `./tmp/database.db` (gitignored, created at runtime)
+- **File**: set via `DATABASE_URL` env var (default `./tmp/database.db`, gitignored)
+- **CLI config**: `knexfile.ts` — used by migration/seed scripts, reads `DATABASE_URL`
 - Migrations go in `src/database/migrations/` and seeds in `src/database/seeds/`
+- Copy `.env.example` to `.env` and set `DATABASE_URL` before running
+
+```bash
+npm run migrate:latest    # apply pending migrations
+npm run migrate:rollback  # revert last migration batch
+npm run migrate:make      # create a new migration file
+npm run seed:run          # run seeds
+npm run seed:make         # create a new seed file
+```
+
+## Requirements
+
+### Functional
+
+- [ ] User must be able to create a new transaction
+- [ ] User must be able to get an account summary
+- [ ] User must be able to list all transactions
+- [ ] User must be able to get a specific transaction by id
+
+### Non-Functional
+
+- [ ] Transactions must have a type: `credit` (adds to total) or `debit` (subtracts from total)
+- [ ] Users must be identifiable across requests (via session cookie)
+- [ ] Users can only view transactions they created
 
 ## Dev Server
 
