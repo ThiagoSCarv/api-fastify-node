@@ -1,9 +1,10 @@
+import "dotenv/config";
 import type { Knex } from "knex";
 
 const config: Knex.Config = {
   client: "sqlite3",
   connection: {
-    filename: "./tmp/database.db",
+    filename: process.env.DATABASE_URL ?? "./tmp/database.db",
   },
   useNullAsDefault: true,
   migrations: {
