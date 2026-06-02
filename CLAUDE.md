@@ -93,6 +93,13 @@ app.register(usersRoutes, { prefix: '/api' })
 - Validate input at the boundary (route schema). Trust internal layers.
 - Avoid `any`. Use `unknown` and narrow with Zod or type guards.
 
+## Database
+
+- **Driver**: Knex 3 + SQLite3
+- **Config**: `src/database/knex.ts` — exports the `db` instance
+- **File**: `./tmp/database.db` (gitignored, created at runtime)
+- Migrations go in `src/database/migrations/` and seeds in `src/database/seeds/`
+
 ## Dev Server
 
 ```bash
