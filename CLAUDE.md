@@ -15,12 +15,23 @@ REST API built with Fastify, TypeScript, Zod validation, and OpenAPI docs via Sc
 
 ## Project Structure
 
-```
+```text
 src/
-  server.ts       # App entry point — registers plugins, starts server on :3333
+  server.ts           # App entry point — registers plugins, starts server on :3333
+  env/
+    index.ts          # Zod env schema — exports validated `env` object
+  @types/
+    knex.d.ts         # Knex table type declarations
+  routes/
+    index.ts          # Root router — composes all route modules
+    transactions.ts   # Transactions CRUD endpoints
+  schemas/
+    transactions.ts   # Zod schemas for transactions routes
+  database/
+    knex.ts           # Knex instance — exports `db`
+    migrations/       # Knex migration files
+    seeds/            # Knex seed files
 ```
-
-Routes, controllers, schemas, and repositories go under `src/` in their own folders as the project grows.
 
 ## Linter & Formatter — Biome
 
@@ -115,16 +126,16 @@ npm run seed:make         # create a new seed file
 
 ### Functional
 
-- [ ] User must be able to create a new transaction
-- [ ] User must be able to get an account summary
-- [ ] User must be able to list all transactions
-- [ ] User must be able to get a specific transaction by id
+- [x] User must be able to create a new transaction
+- [x] User must be able to get an account summary
+- [x] User must be able to list all transactions
+- [x] User must be able to get a specific transaction by id
 
 ### Non-Functional
 
-- [ ] Transactions must have a type: `credit` (adds to total) or `debit` (subtracts from total)
-- [ ] Users must be identifiable across requests (via session cookie)
-- [ ] Users can only view transactions they created
+- [x] Transactions must have a type: `credit` (adds to total) or `debit` (subtracts from total)
+- [x] Users must be identifiable across requests (via session cookie)
+- [x] Users can only view transactions they created
 
 ## Dev Server
 
