@@ -17,7 +17,8 @@ REST API built with Fastify, TypeScript, Zod validation, and OpenAPI docs via Sc
 
 ```text
 src/
-  server.ts           # App entry point — registers plugins, starts server on :3333
+  app.ts              # Fastify app factory — buildApp() used by server and tests
+  server.ts           # Entry point — calls buildApp(), binds to :3333
   env/
     index.ts          # Zod env schema — exports validated `env` object
   @types/
@@ -28,9 +29,12 @@ src/
   schemas/
     transactions.ts   # Zod schemas for transactions routes
   database/
-    knex.ts           # Knex instance — exports `db`
+    knex.ts           # Knex instance — reads DATABASE_URL from process.env
     migrations/       # Knex migration files
     seeds/            # Knex seed files
+  test/
+    global-setup.ts   # Vitest global setup — recreates test.db and runs migrations
+    transactions.test.ts  # Integration tests for all transaction routes
 ```
 
 ## Linter & Formatter — Biome
@@ -136,6 +140,21 @@ npm run seed:make         # create a new seed file
 - [x] Transactions must have a type: `credit` (adds to total) or `debit` (subtracts from total)
 - [x] Users must be identifiable across requests (via session cookie)
 - [x] Users can only view transactions they created
+
+## Testing
+
+- **Runner**: Vitest 4 + supertest
+- **Config**: `vitest.config.ts` — sets `DATABASE_URL=./tmp/test.db` and `NODE_ENV=test`
+- **Global setup**: `src/test/global-setup.ts` — deletes and recreates the test DB, runs migrations before the suite
+- Test files live in `src/test/` and import `buildApp()` from `src/app.ts`
+- Each test starts a Fastify server on port `0` (ephemeral) via `app.listen({ port: 0 })`
+- `afterEach` truncates the `transactions` table to isolate tests
+
+```bash
+npm test               # run all tests once
+npm run test:watch     # watch mode
+npm run test:coverage  # coverage report
+```
 
 ## Dev Server
 

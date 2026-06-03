@@ -116,6 +116,18 @@ Returns a single transaction by ID.
 
 **Error responses**: `401 Unauthorized` (no session cookie) · `404 Not Found` (transaction not found or belongs to another session)
 
+## Testing
+
+Integration tests cover all routes using [Vitest](https://vitest.dev/) and [supertest](https://github.com/ladjs/supertest).
+
+```bash
+npm test               # run all tests once
+npm run test:watch     # watch mode
+npm run test:coverage  # coverage report
+```
+
+Tests run against an isolated SQLite database (`./tmp/test.db`) that is recreated automatically before each run.
+
 ## Database Scripts
 
 ```bash
