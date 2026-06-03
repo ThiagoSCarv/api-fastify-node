@@ -51,7 +51,7 @@ export async function transactionsRoutes(app: FastifyInstance) {
       preHandler: [checkSessionId],
     },
     async (request) => {
-      const sessionId = request.cookies.sessionId!;
+      const { sessionId = "" } = request.cookies;
 
       const transactions = await db("transactions")
         .where({ session_id: sessionId })
@@ -70,7 +70,7 @@ export async function transactionsRoutes(app: FastifyInstance) {
       preHandler: [checkSessionId],
     },
     async (request) => {
-      const sessionId = request.cookies.sessionId!;
+      const { sessionId = "" } = request.cookies;
 
       const result = await db("transactions")
         .where({ session_id: sessionId })
@@ -91,7 +91,7 @@ export async function transactionsRoutes(app: FastifyInstance) {
       preHandler: [checkSessionId],
     },
     async (request, reply) => {
-      const sessionId = request.cookies.sessionId!;
+      const { sessionId = "" } = request.cookies;
 
       const transaction = await db("transactions")
         .where({ id: request.params.id, session_id: sessionId })
