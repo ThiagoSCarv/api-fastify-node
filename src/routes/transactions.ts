@@ -51,7 +51,6 @@ export async function transactionsRoutes(app: FastifyInstance) {
       preHandler: [checkSessionId],
     },
     async (request) => {
-      // biome-ignore lint/style/noNonNullAssertion: checkSessionId middleware ensures sessionId is present
       const sessionId = request.cookies.sessionId!;
 
       const transactions = await db("transactions")
@@ -71,7 +70,6 @@ export async function transactionsRoutes(app: FastifyInstance) {
       preHandler: [checkSessionId],
     },
     async (request) => {
-      // biome-ignore lint/style/noNonNullAssertion: checkSessionId middleware ensures sessionId is present
       const sessionId = request.cookies.sessionId!;
 
       const result = await db("transactions")
@@ -93,7 +91,6 @@ export async function transactionsRoutes(app: FastifyInstance) {
       preHandler: [checkSessionId],
     },
     async (request, reply) => {
-      // biome-ignore lint/style/noNonNullAssertion: checkSessionId middleware ensures sessionId is present
       const sessionId = request.cookies.sessionId!;
 
       const transaction = await db("transactions")
