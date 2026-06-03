@@ -1,6 +1,7 @@
 import type { FastifyInstance } from "fastify";
 import type { ZodTypeProvider } from "fastify-type-provider-zod";
 import { db } from "../database/knex.js";
+import { checkSessionId } from "../middlewares/check-session-id.js";
 import {
   createTransactionBodySchema,
   transactionParamsSchema,
@@ -26,7 +27,7 @@ export async function transactionsRoutes(app: FastifyInstance) {
         sessionId = crypto.randomUUID();
         reply.setCookie("sessionId", sessionId, {
           path: "/",
-          maxAge: 60 * 60 * 24 * 7,
+          maxAge: 60 * 60 * 24 * 7, // 7 days
         });
       }
 
@@ -47,13 +48,11 @@ export async function transactionsRoutes(app: FastifyInstance) {
       schema: {
         tags: ["Transactions"],
       },
+      preHandler: [checkSessionId],
     },
-    async (request, reply) => {
-      const { sessionId } = request.cookies;
-
-      if (!sessionId) {
-        return reply.status(401).send({ message: "Unauthorized" });
-      }
+    async (request) => {
+      // biome-ignore lint/style/noNonNullAssertion: checkSessionId middleware ensures sessionId is present
+      const sessionId = request.cookies.sessionId!;
 
       const transactions = await db("transactions")
         .where({ session_id: sessionId })
@@ -69,13 +68,11 @@ export async function transactionsRoutes(app: FastifyInstance) {
       schema: {
         tags: ["Transactions"],
       },
+      preHandler: [checkSessionId],
     },
-    async (request, reply) => {
-      const { sessionId } = request.cookies;
-
-      if (!sessionId) {
-        return reply.status(401).send({ message: "Unauthorized" });
-      }
+    async (request) => {
+      // biome-ignore lint/style/noNonNullAssertion: checkSessionId middleware ensures sessionId is present
+      const sessionId = request.cookies.sessionId!;
 
       const result = await db("transactions")
         .where({ session_id: sessionId })
@@ -93,13 +90,11 @@ export async function transactionsRoutes(app: FastifyInstance) {
         params: transactionParamsSchema,
         tags: ["Transactions"],
       },
+      preHandler: [checkSessionId],
     },
     async (request, reply) => {
-      const { sessionId } = request.cookies;
-
-      if (!sessionId) {
-        return reply.status(401).send({ message: "Unauthorized" });
-      }
+      // biome-ignore lint/style/noNonNullAssertion: checkSessionId middleware ensures sessionId is present
+      const sessionId = request.cookies.sessionId!;
 
       const transaction = await db("transactions")
         .where({ id: request.params.id, session_id: sessionId })
